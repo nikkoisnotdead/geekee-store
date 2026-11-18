@@ -1,0 +1,1465 @@
+/* ========================================
+   1. СБРОС СТАНДАРТНЫХ СТИЛЕЙ
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   2. ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ
+======================================== */
+
+:root {
+    --color-background: #Ffff;
+    --color-text: #222222;
+    --color-secondary: #777777;
+    --color-border: #e5e5e5;
+
+    --font-main: Arial, sans-serif;
+
+    --content-width: 1440px;
+
+    --spacing-small: 12px;
+    --spacing-medium: 24px;
+    --spacing-large: 48px;
+    --spacing-section: 100px;
+}
+
+
+/* ========================================
+   3. НАСТРОЙКИ СТРАНИЦЫ
+======================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--color-background);
+    color: var(--color-text);
+
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   4. ОБЩИЕ НАСТРОЙКИ ТЕКСТА
+======================================== */
+
+h1,
+h2,
+h3,
+h4,
+p {
+    margin: 0;
+}
+
+h1 {
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+h2 {
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+h3 {
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+p {
+    font-size: 16px;
+    font-weight: 400;
+}
+
+
+/* ========================================
+   5. ССЫЛКИ И КНОПКИ
+======================================== */
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+
+/* ========================================
+   6. ИЗОБРАЖЕНИЯ
+======================================== */
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* ========================================
+   7. ОБЩИЙ КОНТЕЙНЕР
+======================================== */
+
+.container {
+    width: 100%;
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+
+/* ========================================
+   8. ОБЩИЕ ОТСТУПЫ СЕКЦИЙ
+======================================== */
+
+section {
+    padding-top: var(--spacing-section);
+    padding-bottom: var(--spacing-section);
+}
+
+
+/* ========================================
+   9. HEADER — ПРОЗРАЧНАЯ ШАПКА
+======================================== */
+
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+
+    width: 100%;
+    height: 60px;
+
+    background-color: transparent;
+    border-bottom: none;
+
+    color: #ffffff;
+}
+
+.header__inner {
+    max-width: var(--content-width);
+    height: 100%;
+
+    margin: 0 auto;
+    padding: 0 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header__nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.header__link {
+    font-size: 12px;
+    font-weight: 500;
+
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+
+    transition: opacity 0.2s ease;
+}
+
+.header__link:hover {
+    opacity: 0.55;
+}
+
+.header__logo {
+    font-size: 26px;
+    font-weight: 800;
+
+    letter-spacing: -1.5px;
+    text-transform: uppercase;
+}
+
+
+/* ========================================
+   10. HERO — ПОЛНОЭКРАННЫЙ ГЛАВНЫЙ ЭКРАН
+======================================== */
+
+.hero {
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+    min-height: 600px;
+
+    padding: 0;
+
+    overflow: hidden;
+
+    background-color: #222222;
+}
+
+.hero__image {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.4),
+        transparent 50%
+    );
+}
+
+.hero__content {
+    position: absolute;
+    z-index: 1;
+
+    left: 7%;
+    bottom: 9%;
+
+    color: #ffffff;
+}
+
+.hero__subtitle {
+    font-size: 11px;
+    font-weight: 500;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    margin-bottom: 18px;
+}
+
+.hero__title {
+    font-size: 64px;
+    font-weight: 600;
+
+    line-height: 1.05;
+    letter-spacing: -2px;
+
+    margin-bottom: 28px;
+}
+
+.hero__button {
+    display: inline-block;
+
+    padding: 14px 28px;
+
+    background-color: #ffffff;
+    color: #222222;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+
+    transition: 0.2s ease;
+}
+
+.hero__button:hover {
+    background-color: #222222;
+    color: #ffffff;
+}
+
+
+/* ========================================
+   11. CATALOG — КАТАЛОГ ТОВАРОВ
+======================================== */
+
+.catalog {
+    padding: 100px 0;
+    background-color: #ffffff;
+}
+
+.catalog__header {
+    margin-bottom: 45px;
+}
+
+.catalog__subtitle {
+    font-size: 11px;
+    font-weight: 500;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    color: var(--color-secondary);
+
+    margin-bottom: 12px;
+}
+
+.catalog__title {
+    font-size: 36px;
+    font-weight: 600;
+
+    letter-spacing: -1.5px;
+}
+
+
+/* ========================================
+   12. PRODUCT GRID — СЕТКА ТОВАРОВ
+======================================== */
+
+.catalog__grid {
+    display: grid;
+
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+.product-card {
+    min-width: 0;
+}
+
+
+/* ========================================
+   13. PRODUCT CARD — ФОТОГРАФИИ В КАТАЛОГЕ
+======================================== */
+
+.product-card__image-link {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 4 / 5;
+
+    overflow: hidden;
+
+    background-color: #f3f1ee;
+}
+
+.product-card__photo {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    opacity: 0;
+}
+
+.product-card__photo:first-child {
+    opacity: 1;
+}
+
+.product-card__image-link:hover .product-card__photo {
+    animation: gallery-cycle 6s infinite;
+}
+
+.product-card__image-link:hover .product-card__photo:nth-child(2) {
+    animation-delay: 1.5s;
+}
+
+.product-card__image-link:hover .product-card__photo:nth-child(3) {
+    animation-delay: 3s;
+}
+
+.product-card__image-link:hover .product-card__photo:nth-child(4) {
+    animation-delay: 4.5s;
+}
+
+@keyframes gallery-cycle {
+    0%, 24% {
+        opacity: 1;
+    }
+
+    25%, 100% {
+        opacity: 0;
+    }
+}
+
+
+/* ========================================
+   14. PRODUCT INFO — ИНФОРМАЦИЯ В КАТАЛОГЕ
+======================================== */
+
+.product-card__info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    padding-top: 16px;
+}
+
+.product-card__name {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.product-card__price {
+    font-size: 14px;
+    font-weight: 400;
+
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   15. PRODUCT PAGE — СТРАНИЦА ТОВАРА
+======================================== */
+
+/* Светлая шапка */
+
+.header--light {
+    position: relative;
+    background-color: #ffffff;
+    color: #171717;
+}
+
+.header--light .header__link,
+.header--light .header__logo {
+    color: #171717;
+}
+
+/* Общая область страницы */
+
+.product-page {
+    width: 100%;
+    padding: 28px 4% 70px;
+}
+
+/* Важно: product-gallery и product-info — это section в HTML.
+   Сбрасываем для них глобальные вертикальные отступы секций. */
+
+.product-page section {
+    padding: 0;
+}
+
+/* Навигационная цепочка */
+
+.product-page__breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 26px;
+    font-size: 12px;
+    color: #888888;
+}
+
+.product-page__breadcrumbs a {
+    color: #888888;
+    transition: color 0.2s ease;
+}
+
+.product-page__breadcrumbs a:hover {
+    color: #171717;
+}
+
+/* Две колонки: галерея слева, информация справа */
+
+.product-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
+    gap: clamp(24px, 3.5vw, 52px);
+    align-items: start;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+
+/* ========================================
+   16. PRODUCT GALLERY — ЕДИНАЯ ГАЛЕРЕЯ
+======================================== */
+
+.product-gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 76px;
+    grid-template-rows: auto;
+    gap: 10px;
+    align-items: start;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Переключатели не участвуют в сетке */
+
+.product-gallery input {
+    display: none;
+}
+
+/* Большая выбранная фотография */
+
+.product-gallery__main {
+    position: relative;
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    height: clamp(320px, 54vh, 470px);
+    overflow: hidden;
+    background-color: #f3f1ee;
+}
+
+.product-gallery__main-image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+/* Показываем выбранную фотографию */
+
+#photo-1:checked ~ .product-gallery__main .main-image-1,
+#photo-2:checked ~ .product-gallery__main .main-image-2,
+#photo-3:checked ~ .product-gallery__main .main-image-3,
+#photo-4:checked ~ .product-gallery__main .main-image-4 {
+    opacity: 1;
+}
+
+/* Три квадратные миниатюры справа.
+   В HTML для каждого выбранного фото предусмотрен свой набор. */
+
+.product-gallery__thumbnails {
+    grid-column: 2;
+    grid-row: 1;
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+.product-gallery__thumbnail-set {
+    display: none;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(3, 76px);
+    gap: 9px;
+    width: 100%;
+}
+
+#photo-1:checked ~ .product-gallery__thumbnails .thumbnails-for-1,
+#photo-2:checked ~ .product-gallery__thumbnails .thumbnails-for-2,
+#photo-3:checked ~ .product-gallery__thumbnails .thumbnails-for-3,
+#photo-4:checked ~ .product-gallery__thumbnails .thumbnails-for-4 {
+    display: grid;
+}
+
+.product-gallery__thumbnail-set label {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid transparent;
+    background-color: #f3f1ee;
+    transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.product-gallery__thumbnail-set label:hover {
+    opacity: 0.75;
+}
+
+.product-gallery__thumbnail-set img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* ========================================
+   17. PRODUCT INFO — ИНФОРМАЦИЯ О ТОВАРЕ
+======================================== */
+
+.product-info {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+}
+
+.product-info__subtitle {
+    margin-bottom: 10px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #888888;
+}
+
+.product-info__title {
+    margin-bottom: 10px;
+    font-size: clamp(24px, 2.2vw, 30px);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.product-info__price {
+    margin-bottom: 18px;
+    font-size: 18px;
+}
+
+.product-info__divider {
+    width: 100%;
+    height: 1px;
+    margin-bottom: 18px;
+    background-color: #e5e5e5;
+}
+
+.product-info__description {
+    margin-bottom: 18px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #666666;
+}
+
+/* Кнопка оформления покупки */
+
+.product-info__button {
+    display: block;
+    width: 100%;
+    min-height: 50px;
+    margin: 16px 0 20px;
+    padding: 14px 18px;
+    border: 1px solid #171717;
+    background-color: #171717;
+    color: #ffffff;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.product-info__button:hover {
+    background-color: #ffffff;
+    color: #171717;
+}
+
+
+/* ========================================
+   18. PRODUCT DETAILS — ИНФОРМАЦИОННЫЕ БЛОКИ
+======================================== */
+
+.product-details {
+    margin-top: 20px;
+}
+
+.product-details__item {
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.product-details__item:first-child {
+    border-top: 1px solid #e5e5e5;
+}
+
+.product-details__item summary {
+    position: relative;
+    padding: 13px 25px 13px 0;
+    font-size: 13px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.product-details__item summary::-webkit-details-marker {
+    display: none;
+}
+
+.product-details__item summary::after {
+    content: "+";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    font-weight: 300;
+}
+
+.product-details__item[open] summary::after {
+    content: "−";
+}
+
+.product-details__item p {
+    padding: 0 0 13px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #777777;
+}
+
+
+/* ========================================
+   19. ADAPTIVE — ПЛАНШЕТЫ И НЕБОЛЬШИЕ НОУТБУКИ
+======================================== */
+
+@media (max-width: 1100px) {
+    .catalog__grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .product-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 0.9fr);
+        gap: 24px;
+    }
+
+    .product-gallery {
+        grid-template-columns: minmax(0, 1fr) 64px;
+        gap: 8px;
+    }
+
+    .product-gallery__main {
+        height: clamp(300px, 48vh, 420px);
+    }
+
+    .product-gallery__thumbnail-set {
+        grid-template-rows: repeat(3, 64px);
+        gap: 8px;
+    }
+
+    .product-info__title {
+        font-size: 25px;
+    }
+
+    .product-info__price {
+        margin-bottom: 12px;
+    }
+
+    .product-info__description {
+        margin-bottom: 12px;
+        font-size: 13px;
+    }
+
+    .product-info__button {
+        margin: 12px 0 14px;
+    }
+
+    .product-details {
+        margin-top: 14px;
+    }
+
+    .product-details__item summary {
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+}
+
+
+/* На узких экранах колонки складываются друг под друга */
+
+@media (max-width: 800px) {
+    .product-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+
+    .product-gallery {
+        width: 100%;
+        max-width: 680px;
+        margin: 0 auto;
+        grid-template-columns: minmax(0, 1fr) 76px;
+    }
+
+    .product-gallery__main {
+        height: auto;
+        aspect-ratio: 4 / 5;
+    }
+
+    .product-gallery__thumbnail-set {
+        grid-template-rows: repeat(3, 76px);
+    }
+
+    .product-info {
+        width: 100%;
+        max-width: 680px;
+        margin: 0 auto;
+    }
+}
+
+
+/* ========================================
+   20. ADAPTIVE — ТЕЛЕФОНЫ
+======================================== */
+
+@media (max-width: 600px) {
+
+    /* Каталог */
+
+    .catalog {
+        padding: 60px 0;
+    }
+
+    .catalog .container {
+        padding: 0 16px;
+    }
+
+    .catalog__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .catalog__title {
+        font-size: 28px;
+    }
+
+    .product-card__info {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .product-card__name,
+    .product-card__price {
+        font-size: 12px;
+    }
+
+    /* Главный экран */
+
+    .hero__title {
+        font-size: 40px;
+    }
+
+    .hero__content {
+        left: 5%;
+        bottom: 8%;
+    }
+
+    /* Шапка */
+
+    .header__inner {
+        padding: 0 16px;
+    }
+
+    .header__nav {
+        gap: 12px;
+    }
+
+    .header__link {
+        font-size: 10px;
+    }
+
+    .header__logo {
+        font-size: 22px;
+    }
+
+    /* Страница товара */
+
+    .product-page {
+        padding: 20px 15px 60px;
+    }
+
+    .product-page__breadcrumbs {
+        margin-bottom: 20px;
+        font-size: 10px;
+    }
+
+    .product-gallery {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        gap: 9px;
+    }
+
+    .product-gallery__main {
+        grid-column: 1;
+        grid-row: 1;
+        height: auto;
+        aspect-ratio: 4 / 5;
+    }
+
+    .product-gallery__thumbnails {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .product-gallery__thumbnail-set {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: auto;
+        gap: 7px;
+    }
+
+    .product-gallery__thumbnail-set label {
+        aspect-ratio: 1 / 1;
+    }
+
+    .product-info__title {
+        font-size: 25px;
+    }
+}
+
+
+.product-gallery__main,
+.product-gallery__main-image,
+.product-gallery__thumbnails img {
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+
+/* Увеличиваем фотографии на странице товара */
+
+.product-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
+    gap: 45px;
+}
+
+/* Основная фотография */
+
+.product-gallery__main {
+    height: clamp(400px, 65vh, 600px);
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+.product-gallery__main-image {
+    object-fit: cover;
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+/* Миниатюры */
+
+.product-gallery__thumbnail-set {
+    grid-template-rows: repeat(3, 84px);
+    gap: 10px;
+}
+
+.product-gallery__thumbnail-set label {
+    border: none;
+    background: transparent;
+    outline: none;
+    box-shadow: none;
+}
+
+.product-gallery__thumbnail-set img {
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+
+/* Расположение галереи и информации о товаре */
+
+.product-layout {
+    grid-template-columns: minmax(0, 1.1fr) minmax(340px, 0.9fr);
+    column-gap: 115px;
+}
+
+/* Немного смещаем галерею влево */
+
+.product-gallery {
+    transform: translateX(-15px);
+}
+
+/* Отделяем информацию от фотографий */
+
+.product-info {
+    padding-left: 10px;
+}
+
+
+/* =========================================
+   ABOUT — ИНФОРМАЦИЯ О БРЕНДЕ
+========================================= */
+
+.about {
+    padding: 110px 5%;
+}
+
+.about__inner {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 90px;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.about__image-wrapper {
+    width: 100%;
+    height: 650px;
+    overflow: hidden;
+}
+
+.about__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about__content {
+    max-width: 480px;
+}
+
+.about__subtitle {
+    margin-bottom: 25px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.about__title {
+    margin-bottom: 30px;
+    font-size: clamp(32px, 4vw, 55px);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.about__text {
+    max-width: 400px;
+    margin-bottom: 35px;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.about__link {
+    display: inline-block;
+    padding-bottom: 5px;
+    border-bottom: 1px solid currentColor;
+    color: inherit;
+    font-size: 13px;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+.about__link:hover {
+    opacity: 0.55;
+}
+
+
+/* Адаптация для планшетов */
+
+@media (max-width: 900px) {
+
+    .about__inner {
+        gap: 45px;
+    }
+
+    .about__image-wrapper {
+        height: 500px;
+    }
+
+}
+
+
+/* Адаптация для телефонов */
+
+@media (max-width: 600px) {
+
+    .about {
+        padding: 65px 5%;
+    }
+
+    .about__inner {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about__image-wrapper {
+        height: 420px;
+    }
+
+    .about__content {
+        max-width: 100%;
+    }
+
+    .about__title {
+        font-size: 36px;
+    }
+
+}
+
+
+/* Логотип в блоке О бренде */
+
+.about__image-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.about__image {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    object-fit: contain;
+}
+
+
+/* Адаптация для планшетов */
+
+@media (max-width: 900px) {
+    .about__image {
+        max-width: 550px;
+    }
+}
+
+
+/* Адаптация для телефонов */
+
+@media (max-width: 600px) {
+    .about__image {
+        max-width: 100%;
+    }
+}
+
+
+/* =========================================
+   FOOTER — НИЖНЯЯ ЧАСТЬ САЙТА
+========================================= */
+
+:root {
+    --footer-height: 430px;
+}
+
+/* Основная страница находится поверх футера */
+
+.main {
+    position: relative;
+    z-index: 2;
+    margin-bottom: var(--footer-height);
+    background-color: #ffffff;
+}
+
+/* Футер закреплён под основной страницей */
+
+.footer {
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: var(--footer-height);
+
+    padding: 32px 5% 0;
+
+    background-color: #EAE8F2;
+    overflow: hidden;
+}
+
+/* Внутренняя структура футера */
+
+.footer__inner {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 1500px;
+    height: 100%;
+
+    margin: 0 auto;
+}
+
+/* Верхняя часть */
+
+.footer__top {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+
+    padding-bottom: 24px;
+}
+
+/* Навигация */
+
+.footer__navigation {
+    display: flex;
+    gap: clamp(45px, 7vw, 100px);
+}
+
+.footer__column {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.footer__heading {
+    margin-bottom: 8px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+}
+
+.footer__column a {
+    color: inherit;
+    font-size: 12px;
+    text-decoration: none;
+    transition: opacity 0.25s ease;
+}
+
+.footer__column a:hover {
+    opacity: 0.5;
+}
+
+/* Нижняя информационная строка */
+
+.footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding: 14px 0;
+
+    border-top: 1px solid rgba(0, 0, 0, 0.18);
+}
+
+.footer__bottom p {
+    font-size: 10px;
+    letter-spacing: 0.3px;
+}
+
+/* Большой логотип */
+
+.footer__brand {
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+.footer__brand img {
+    display: block;
+
+    width: 800%;
+    height: 800%;
+    max-height: 280px;
+
+    object-fit: contain;
+    object-position: center bottom;
+}
+
+
+/* =========================================
+   FOOTER — АДАПТАЦИЯ ДЛЯ ПЛАНШЕТОВ
+========================================= */
+
+@media (max-width: 900px) {
+
+    :root {
+        --footer-height: 400px;
+    }
+
+    .footer {
+        padding: 28px 5% 0;
+    }
+
+    .footer__navigation {
+        gap: 55px;
+    }
+
+    .footer__brand img {
+        max-height: 210px;
+    }
+
+}
+
+
+/* =========================================
+   FOOTER — АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ
+========================================= */
+
+@media (max-width: 600px) {
+
+    :root {
+        --footer-height: 390px;
+    }
+
+    .footer {
+        padding: 24px 5% 0;
+    }
+
+    .footer__top {
+        padding-bottom: 18px;
+    }
+
+    .footer__navigation {
+        gap: clamp(28px, 9vw, 55px);
+    }
+
+    .footer__column {
+        gap: 8px;
+    }
+
+    .footer__heading {
+        font-size: 9px;
+        margin-bottom: 6px;
+    }
+
+    .footer__column a {
+        font-size: 11px;
+    }
+
+    .footer__bottom {
+        padding: 12px 0;
+    }
+
+    .footer__bottom p {
+        font-size: 9px;
+    }
+
+    .footer__brand img {
+        max-height: 155px;
+    }
+
+}
+
+
+/* =========================================
+   FOOTER — МАЛЕНЬКИЕ ТЕЛЕФОНЫ
+========================================= */
+
+@media (max-width: 380px) {
+
+    :root {
+        --footer-height: 410px;
+    }
+
+    .footer__navigation {
+        gap: 24px;
+    }
+
+    .footer__bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .footer__brand img {
+        max-height: 140px;
+    }
+
+}
+/* =========================================
+   PRODUCT PAGE — ИСПРАВЛЕНИЕ АДАПТИВНОСТИ
+========================================= */
+
+/* Планшеты и небольшие ноутбуки */
+@media (max-width: 800px) {
+
+    .product-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+    }
+
+    .product-gallery {
+        transform: none;
+        max-width: 680px;
+        margin: 0 auto;
+    }
+
+    .product-info {
+        padding-left: 0;
+        max-width: 680px;
+        margin: 0 auto;
+    }
+
+    .product-gallery__main {
+        height: auto;
+        aspect-ratio: 4 / 5;
+    }
+}
+
+
+/* Телефоны */
+@media (max-width: 600px) {
+
+    .product-page {
+        padding: 20px 16px 50px;
+    }
+
+    .product-page__breadcrumbs {
+        gap: 7px;
+        font-size: 10px;
+        margin-bottom: 18px;
+    }
+
+    .product-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+        column-gap: 0;
+    }
+
+    .product-gallery {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        gap: 10px;
+        width: 100%;
+        transform: none;
+    }
+
+    .product-gallery__main {
+        grid-column: 1;
+        grid-row: 1;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 5;
+    }
+
+    .product-gallery__thumbnails {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .product-gallery__thumbnail-set {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: auto;
+        gap: 8px;
+    }
+
+    .product-gallery__thumbnail-set label {
+        aspect-ratio: 1 / 1;
+    }
+
+    .product-info {
+        width: 100%;
+        padding: 0;
+    }
+
+    .product-info__title {
+        font-size: 25px;
+    }
+
+    .product-info__price {
+        font-size: 17px;
+    }
+
+    .product-info__description {
+        font-size: 14px;
+    }
+
+    .product-info__button {
+        min-height: 52px;
+    }
+}
