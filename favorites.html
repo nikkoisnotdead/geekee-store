@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Избранное — ГИКИ</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/flows.css">
+    <script src="/api.js" defer></script>
+    <script src="/i18n.js" defer></script>
+    <script src="/products.js" defer></script>
+    <script src="/favorites.js" defer></script>
+</head>
+<body>
+    <header class="header header--light">
+        <div class="header__inner">
+            <a class="store-link" href="/catalog.html">В каталог</a>
+            <a class="header__logo" href="/index.html">ГИКИ</a>
+            <div class="header__actions">
+                <a class="header__icon" href="/cart.html" aria-label="Корзина"><img src="/images/icon-cart.svg" alt=""></a>
+            </div>
+        </div>
+    </header>
+    <main class="cart-page flow-page">
+        <div class="cart-page__container">
+            <div class="cart-page__heading"><h1 id="favorites-title">Избранное</h1></div>
+            <p class="favorites-note" id="favorites-note">Список сохраняется только в этом браузере.</p>
+            <p class="store-message flow-notice" id="favorites-status" role="status" tabindex="-1">Загружаем избранное…</p>
+            <button class="flow-button" id="favorites-retry" type="button" hidden>Повторить загрузку</button>
+            <div class="catalog-page__grid favorites-grid" id="favorites-list"></div>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,154 @@
+/* Оформление и панель сотрудников используют размеры и типографику корзины. */
+.flow-page {
+    --flow-ink: #292b30;
+    --flow-muted: #696d75;
+    --flow-line: #c5cad1;
+    --flow-paper: #f1f2f4;
+    min-height: 100vh;
+}
+
+.flow-page h2 { font-size: 22px; font-weight: 500; }
+.flow-page .cart-summary h2 { font-size: 16px; }
+.flow-form { display: grid; gap: 16px; align-content: start; }
+.flow-form > label, .flow-columns > label { display: grid; gap: 5px; font-size: 14px; }
+.flow-form label.flow-option { display: flex; align-items: center; gap: 9px; }
+#checkout-destination-fields { display: grid; gap: 16px; }
+#checkout-destination-fields label { display: grid; gap: 5px; font-size: 14px; }
+#checkout-delivery { text-align: right; white-space: normal; }
+#checkout-quote-retry { align-self: flex-end; margin-top: 8px; }
+#checkout-submit:disabled { opacity: .55; cursor: not-allowed; }
+.checkout-terms { display: grid; gap: 10px; margin-bottom: 18px; font-size: 13px; }
+.checkout-terms a { text-decoration: underline; text-underline-offset: 3px; justify-self: start; }
+.checkout-terms__check { display: flex; align-items: start; gap: 10px; cursor: pointer; }
+.checkout-terms__check input { width: 18px; height: 18px; margin-top: 2px; flex: none; accent-color: var(--flow-ink); }
+.checkout-terms :focus-visible { outline: 2px solid var(--flow-ink); outline-offset: 3px; }
+
+.terms-page { background: var(--flow-paper); }
+.terms-document { max-width: 760px; margin: 0 auto; padding: clamp(20px, 5vw, 52px); background: #fff; border: 1px solid var(--flow-line); }
+.terms-document h1 { font-size: clamp(24px, 5vw, 42px); overflow-wrap: anywhere; margin: 6px 0 12px; }
+.terms-document h2 { margin-bottom: 8px; }
+.terms-document__version { color: var(--flow-muted); font-size: 14px; }
+.terms-document section { padding: 18px 0 0; margin-top: 18px; border-top: 1px solid var(--flow-line); }
+.flow-form input:not([type="radio"]):not([type="checkbox"]),
+.flow-form select, .flow-form textarea {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid var(--flow-line);
+    border-radius: 0;
+    padding: 8px 10px;
+    font: inherit;
+    color: var(--flow-ink);
+    background: #fff;
+}
+.flow-form textarea { resize: vertical; }
+.flow-form fieldset { min-width: 0; border: 1px solid var(--flow-line); padding: 12px; }
+.flow-form legend { padding: 0 5px; }
+.flow-form input:is([type="radio"], [type="checkbox"]) { accent-color: #292b30; }
+.flow-button {
+    justify-self: start;
+    border: 1px solid #292b30;
+    background: #fff;
+    color: #292b30;
+    min-height: 42px;
+    padding: 8px 14px;
+    font-size: 14px;
+}
+.flow-button--primary, .flow-button:hover { background: #292b30; color: #fff; }
+.flow-button--primary:hover { background: #fff; color: #292b30; }
+.flow-notice:not(:empty) { padding: 13px 15px; margin-bottom: 20px; background: var(--flow-paper); }
+.flow-lines { list-style: none; font-size: 14px; }
+.flow-lines li { display: flex; justify-content: space-between; gap: 14px; padding: 5px 0; }
+.flow-lines li span:first-child { overflow-wrap: anywhere; }
+.flow-lines li span:last-child { flex-shrink: 0; }
+.flow-receipt { max-width: 40rem; padding: 24px; background: #efe9f8; }
+.flow-receipt p { margin: 14px 0; }
+.flow-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.flow-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.staff-page .cart-page__container { max-width: 1000px; }
+.staff-login { max-width: 26rem; }
+.staff-heading { flex-wrap: wrap; }
+.staff-heading span { margin-left: auto; color: var(--flow-muted); font-size: 14px; }
+.staff-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 28px; border-bottom: 1px solid var(--flow-line); }
+.staff-nav .flow-button { border: 0; border-bottom: 3px solid transparent; padding-inline: 2px; color: var(--flow-muted); background: transparent; }
+.staff-nav .flow-button[aria-pressed="true"] { border-bottom-color: var(--flow-ink); color: var(--flow-ink); }
+.staff-nav .flow-button:hover { color: var(--flow-ink); text-decoration: underline; }
+.staff-section, .staff-returns { padding: 0; display: grid; gap: 12px; }
+.staff-returns { margin-top: 12px; }
+.staff-returns h2 { font-size: 18px; }
+.staff-record { border-top: 1px solid var(--flow-line); padding: 0 4px; }
+.staff-record > summary { cursor: pointer; padding: 12px 0; overflow-wrap: anywhere; }
+.staff-record[open] { padding-bottom: 12px; }
+.staff-order-body { display: grid; gap: 12px; padding: 0 12px; overflow-wrap: anywhere; }
+.staff-editor { max-width: 46rem; padding: 16px; background: var(--flow-paper); }
+.staff-list { padding-left: 22px; }
+.staff-table-scroll { overflow-x: auto; }
+.staff-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.staff-table :is(th, td) { border-bottom: 1px solid var(--flow-line); text-align: left; padding: 10px; }
+.staff-table thead { background: var(--flow-paper); }
+.staff-table :is(th, td):last-child { text-align: right; }
+@media (max-width: 600px) {
+    .flow-columns { grid-template-columns: minmax(0, 1fr); }
+    .staff-heading span { margin-left: 0; }
+    .staff-editor, .staff-order-body { padding-inline: 10px; }
+}
+
+/* Customer pages keep the checkout typography and the product-led catalog grid. */
+.account-forms, .account-panel { max-width: 52rem; }
+.account-forms { gap: clamp(1.75rem, 6vw, 5rem); }
+.account-forms > form { padding-top: 16px; border-top: 1px solid var(--flow-line); }
+.account-profile { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 16px; }
+.account-profile > div { overflow-wrap: anywhere; min-width: 0; }
+.account-profile p, .favorites-note { color: var(--flow-muted); }
+.account-orders { padding: 36px 0 0; }
+.account-orders h2 { margin-bottom: 16px; }
+.favorites-note { margin-bottom: 20px; }
+.cart-page .favorites-grid { margin-top: 20px; }
+.favorite-card .flow-button { margin-top: 10px; }
+
+/* Личный кабинет и служебная панель: оформление не затрагивает витрину. */
+:is(.customer-page,.staff-page) .cart-page__container { max-width: 1220px; }
+.cabinet-intro { padding-bottom: 24px; margin-bottom: 28px; border-bottom: 1px solid var(--flow-line); }
+.cabinet-intro h1 { font-size: clamp(30px,5vw,56px); font-weight: 500; letter-spacing: -.045em; line-height: 1.08; }
+.cabinet-intro p { margin-top: 9px; color: var(--flow-muted); }
+.customer-page :is(.account-forms,.account-panel) { max-width: none; gap: clamp(18px,4vw,48px); }
+.customer-page .account-forms > form, .staff-page .staff-login {
+    padding: clamp(18px,3vw,30px); border: 1px solid var(--flow-line); align-self: start;
+}
+.customer-page .account-forms > form:last-child { background: var(--flow-paper); }
+:is(.account-forms,.staff-login) form p, .staff-login p, .account-empty p { color: var(--flow-muted); font-size: 14px; }
+.customer-page .account-panel, .staff-workspace { display: grid; grid-template-columns: minmax(0,250px) minmax(0,1fr); align-items: start; }
+.customer-page .account-profile { display: grid; justify-content: stretch; padding: 22px; background: var(--flow-paper); gap: 16px; }
+.account-profile__label { border-bottom: 1px solid var(--flow-line); padding-bottom: 11px; font-size: .85rem; }
+.customer-page .account-orders { padding: 0; min-width: 0; }
+.account-empty { display: grid; gap: 12px; border: 1px solid var(--flow-line); padding: 24px; }
+.account-empty h3 { font-weight: 600; }
+.account-record { border-top: 1px solid var(--flow-line); }
+.account-record:last-child { border-bottom: 1px solid var(--flow-line); }
+.account-record summary { display: grid; grid-template-columns: auto minmax(0,1fr) auto auto; align-items: center; gap: 12px; padding: 15px 3px; cursor: pointer; }
+.account-record summary::after { content: '+'; width: 1em; text-align: center; }
+.account-record[open] summary::after { content: '−'; }
+.account-order-status { justify-self: start; padding: 4px 8px; background: var(--flow-paper); font-size: 13px; }
+.account-order-total { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.account-order-details { padding: 14px 16px; margin-bottom: 12px; background: var(--flow-paper); overflow-wrap: anywhere; }
+.account-order-details p { margin-top: 6px; font-size: 14px; }
+.staff-workspace { grid-template-columns: minmax(0,210px) minmax(0,1fr); gap: clamp(18px,3.5vw,42px); }
+.staff-sidebar { padding: 16px; background: var(--flow-paper); }
+.staff-role { font-size: .95rem; font-weight: 600; padding: 8px 8px 14px; }
+.staff-sidebar .staff-nav { display: grid; gap: 4px; margin: 0; border: 0; }
+.staff-sidebar .staff-nav .flow-button { width: 100%; text-align: left; padding: 10px 12px; border: 0; }
+.staff-sidebar .staff-nav .flow-button[aria-pressed="true"] { background: var(--flow-ink); color: #fff; }
+#staff-content { min-width: 0; }
+.staff-page .staff-section > h2 { margin-bottom: 8px; }
+.staff-page .staff-record { padding-inline: 12px; }
+.staff-page .staff-record:nth-of-type(even) { background: #f7f7f8; }
+.staff-page .staff-editor { border: 1px solid var(--flow-line); }
+:is(.customer-page,.staff-page) :is(a,button,summary,input,select,textarea):focus-visible { outline: 2px solid #292b30; outline-offset: 3px; }
+@media (max-width: 740px) {
+    .customer-page .account-panel, .staff-workspace { grid-template-columns: minmax(0,1fr); }
+    .staff-sidebar .staff-nav { display: flex; flex-wrap: wrap; }
+    .staff-sidebar .staff-nav .flow-button { width: auto; }
+}
+@media (max-width: 440px) {
+    .account-record summary { grid-template-columns: minmax(0,1fr) auto auto; gap: 6px 10px; }
+    .account-order-status { grid-column: 1 / -1; grid-row: 2; }
+}

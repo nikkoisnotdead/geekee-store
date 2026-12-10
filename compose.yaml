@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: giki
+      POSTGRES_DB: giki
+      POSTGRES_PASSWORD: ${GIKI_DB_PASSWORD:?Set GIKI_DB_PASSWORD in .env}
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U giki -d giki']
+      interval: 2s
+      timeout: 4s
+      retries: 20
+    volumes:
+      - giki_data:/var/lib/postgresql/data
+  web:
+    build: .
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
+      GIKI_CATALOG_PASSWORD: ${GIKI_CATALOG_PASSWORD:?Set GIKI_CATALOG_PASSWORD in .env}
+      GIKI_ORDERS_PASSWORD: ${GIKI_ORDERS_PASSWORD:?Set GIKI_ORDERS_PASSWORD in .env}
+      GIKI_MANAGER_PASSWORD: ${GIKI_MANAGER_PASSWORD:?Set GIKI_MANAGER_PASSWORD in .env}
+      GIKI_ADMIN_PASSWORD: ${GIKI_ADMIN_PASSWORD:?Set GIKI_ADMIN_PASSWORD in .env}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:8000:8000'
+volumes:
+  giki_data:

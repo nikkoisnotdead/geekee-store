@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Корзина покупок ГИКИ">
+
+    <title>Корзина — ГИКИ</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="/api.js" defer></script>
+    <script src="/i18n.js" defer></script>
+    <script src="/products.js" defer></script>
+    <script src="/cart-storage.js" defer></script>
+    <script src="cart.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header header--light">
+        <div class="header__inner">
+
+            <nav class="header__nav header__nav--left">
+                <a href="catalog.html" class="header__link header__link--always">Каталог</a>
+                <a href="index.html#new" class="header__link">Новинки</a>
+            </nav>
+
+            <a href="index.html" class="header__logo">ГИКИ</a>
+
+            <nav class="header__nav header__nav--right">
+                <a href="index.html#about" class="header__link">О бренде</a>
+                <a href="index.html#contact" class="header__link">Контакты</a>
+
+                <div class="header__actions">
+
+                    <a href="favorites.html" class="header__icon"
+                       aria-label="Избранное">
+                        <img src="images/icon-favorite.svg" alt="">
+                    </a>
+
+                    <a href="cart.html" class="header__icon"
+                       aria-label="Корзина">
+                        <img src="images/icon-cart.svg" alt="">
+                    </a>
+
+                </div>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main class="main cart-main">
+
+        <div class="cart-page">
+
+            <div class="cart-page__container">
+
+                <div class="cart-page__heading">
+                    <h1 id="cart-title">КОРЗИНА</h1>
+                    <span id="cart-count">0 ТОВАРОВ</span>
+                </div>
+
+                <p class="store-message" id="cart-status" role="status">Загружаем корзину…</p>
+                <div class="cart-layout" hidden>
+
+                    <section class="cart-items" id="cart-items">
+                        <!-- Товары будут добавляться через JavaScript -->
+                    </section>
+
+                    <aside class="cart-summary">
+
+                        <h2>ВАШ ЗАКАЗ</h2>
+
+                        <div class="cart-summary__row">
+                            <span id="cart-subtotal-label">Товары</span>
+                            <span id="cart-subtotal">0 ₽</span>
+                        </div>
+
+                        <div class="cart-summary__row">
+                            <span id="cart-delivery-label">Доставка</span>
+                            <span>Рассчитывается отдельно</span>
+                        </div>
+
+                        <div class="cart-summary__divider"></div>
+
+                        <div class="cart-summary__total">
+                            <span id="cart-total-label">ИТОГО</span>
+                            <span id="cart-total">0 ₽</span>
+                        </div>
+
+                        <button
+                            class="cart-summary__button"
+                            id="cart-checkout"
+                            type="button"
+                        >
+                            ПЕРЕЙТИ К ОФОРМЛЕНИЮ
+                        </button>
+
+                        <a href="catalog.html" class="cart-summary__continue">
+                            Продолжить покупки
+                        </a>
+
+                    </aside>
+
+                </div>
+
+                <div class="cart-empty" id="cart-empty" hidden>
+
+                    <h2 id="cart-empty-title">ТВОЯ КОРЗИНА ПОКА ПУСТА</h2>
+
+                    <p id="cart-empty-text">
+                        Самое время найти что-нибудь особенное.
+                    </p>
+
+                    <a href="catalog.html" class="cart-empty__button">
+                        ПЕРЕЙТИ В КАТАЛОГ
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <footer class="footer footer--cart" id="contact">
+
+        <div class="footer__inner footer__inner--cart">
+
+            <div class="footer__brand footer__brand--cart">
+
+                <a href="index.html">
+                    <img src="images/giki-logo-header.png" alt="ГИКИ">
+                </a>
+
+                <p>Украшения на каждый день.</p>
+
+            </div>
+
+            <div class="footer__top footer__top--cart">
+
+                <nav class="footer__navigation">
+
+                    <div class="footer__column">
+                        <span class="footer__heading">НАВИГАЦИЯ</span>
+                        <a href="catalog.html">Каталог</a>
+                        <a href="index.html#new">Новинки</a>
+                    </div>
+
+                    <div class="footer__column">
+                        <span class="footer__heading">ИНФОРМАЦИЯ</span>
+                        <a href="index.html#about">О бренде</a>
+                        <a href="index.html#contact">Контакты</a>
+                    </div>
+
+                </nav>
+
+            </div>
+
+            <div class="footer__bottom footer__bottom--cart">
+                <p>© ГИКИ — украшения на каждый день</p>
+                <p>Все права защищены</p>
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

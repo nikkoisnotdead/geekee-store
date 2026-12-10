@@ -1,153 +1,157 @@
-
-// Данные товаров
-
-const products = {
-
-    1: {
-        name: "Браслет № 01",
-        price: "2 490 ₽",
-
-        description:
-            "Украшение, которое дополнит твой повседневный образ. Минималистичный дизайн и внимание к деталям.",
-
-        fullDescription:
-            "Браслет из коллекции ГИКИ. Подходит для повседневного использования и сочетания с другими украшениями.",
-
-        materials:
-            "Информация о материалах будет добавлена после уточнения характеристик изделия.",
-
-        care:
-            "Рекомендации по уходу за изделием будут добавлены отдельно.",
-
-        images: [
-            "images/bracelet-1-1.jpg",
-            "images/bracelet-1-2.jpg",
-            "images/bracelet-1-3.jpg",
-            "images/bracelet-1-4.jpg"
-        ]
-    },
-
-
-    2: {
-        name: "Браслет № 02",
-        price: "2 990 ₽",
-
-        description:
-            "Украшение, которое дополнит твой повседневный образ. Минималистичный дизайн и внимание к деталям.",
-
-        fullDescription:
-            "Браслет из коллекции ГИКИ. Подходит для повседневного использования и сочетания с другими украшениями.",
-
-        materials:
-            "Информация о материалах будет добавлена после уточнения характеристик изделия.",
-
-        care:
-            "Рекомендации по уходу за изделием будут добавлены отдельно.",
-
-        images: [
-            "images/bracelet-2-1.jpg",
-            "images/bracelet-2-2.jpg",
-            "images/bracelet-2-3.jpg",
-            "images/bracelet-2-4.jpg"
-        ]
+(async () => {
+    const byId = id => document.getElementById(id);
+    const status = byId("product-status");
+    const productId = new URLSearchParams(location.search).get("id");
+    let product;
+    try {
+        const products = await GIKI.products();
+        product = products.find(item => String(item.id) === productId);
+    } catch (error) {
+        status.textContent = `${GIKI.t("errors")} ${error.message}`;
+        return;
     }
-
-};
-
-
-// Получаем ID товара из адресной строки
-
-const urlParams = new URLSearchParams(window.location.search);
-const productId = urlParams.get("id");
-
-
-// Находим товар по ID
-
-const product = products[productId];
-
-
-// Проверяем, существует ли товар
-
-if (!product) {
-
-    document.getElementById("product-layout").hidden = true;
-    document.getElementById("product-not-found").hidden = false;
-
-} else {
-
-    // Подставляем информацию о товаре
+    status.hidden = true;
+    if (!product) {
+        byId("product-breadcrumb").textContent = GIKI.t("productNotFound");
+        byId("product-not-found").hidden = false;
+        return;
+    }
+    byId("product-layout").hidden = false;
 
     document.title = `${product.name} — ГИКИ`;
 
     document.getElementById("product-breadcrumb").textContent = product.name;
     document.getElementById("product-title").textContent = product.name;
-    document.getElementById("product-price").textContent = product.price;
+    document.getElementById("product-price").textContent = GIKI.money(product.price_minor);
     document.getElementById("product-description").textContent = product.description;
+    const labels = { "product-add": "addCart", "product-buy": "buyNow", "product-favorite": "favorite", "product-availability": product.available > 0 ? "available" : "unavailable" };
+    Object.entries(labels).forEach(([id, key]) => byId(id).textContent = GIKI.t(key));
 
-    document.getElementById("product-full-description").textContent =
-        product.fullDescription;
+    for (const tab of ["delivery", "size", "care", "materials", "information"]) {
+        const text = byId(`product-${tab}`);
+        text.textContent = product.tabs?.[tab] || "";
+        text.closest("details").hidden = !text.textContent.trim();
+    }
 
-    document.getElementById("product-materials").textContent =
-        product.materials;
+    const add = byId("product-add");
+    const buy = byId("product-buy");
+    const cartStatus = byId("product-cart-status");
+    const inStock = product.available > 0;
+    add.disabled = buy.disabled = !inStock;
+    byId("product-availability").textContent = GIKI.t(inStock ? "available" : "unavailable");
+    add.addEventListener("click", () => {
+        GIKI.cart.add(product)
+            .then(added => { cartStatus.textContent = added ? GIKI.t("productAdded") : GIKI.t("cartBlocked"); })
+            .catch(error => { cartStatus.textContent = error.message; });
+    });
+    buy.addEventListener("click", () => {
+        location.href = `/checkout.html?mode=buy&id=${encodeURIComponent(product.id)}`;
+    });
 
-    document.getElementById("product-care").textContent =
-        product.care;
-
-
-    // Создаём большую фотографию и миниатюры
+    const favorite = byId("product-favorite");
+    const favoriteStatus = byId("product-favorite-status");
+    function syncFavorite() {
+        try {
+            const saved = GIKI.favorites.read().includes(product.id);
+            favorite.setAttribute("aria-pressed", String(saved));
+            return saved;
+        } catch {
+            favoriteStatus.textContent = GIKI.favorites.storageError;
+            return null;
+        }
+    }
+    favorite.addEventListener("click", () => {
+        const saved = syncFavorite();
+        if (saved === null) return;
+        try {
+            GIKI.favorites.set(product.id, !saved);
+            syncFavorite();
+            favoriteStatus.textContent = saved ? GIKI.t("favoriteRemoved") : GIKI.t("favoriteAdded");
+        } catch {
+            favoriteStatus.textContent = GIKI.favorites.storageError;
+        }
+    });
+    window.addEventListener("storage", event => {
+        if (event.key === GIKI.favorites.key || event.key === null) syncFavorite();
+    });
+    window.addEventListener("pageshow", syncFavorite);
+    syncFavorite();
 
     const mainImages = document.getElementById("product-main-images");
     const thumbnails = document.getElementById("product-thumbnails");
 
+    const images = product.images.map(GIKI.imagePath).filter(Boolean);
 
-    // Большие фотографии
+    if (images.length === 0) {
 
-    product.images.forEach((image, index) => {
+        mainImages.textContent = "Фотографии товара пока не добавлены.";
 
-        const img = document.createElement("img");
+    } else {
 
-        img.src = image;
-        img.alt = `${product.name}, вид ${index + 1}`;
-        img.className = `product-gallery__main-image main-image-${index + 1}`;
-
-        mainImages.appendChild(img);
-
-    });
-
-
-    // Миниатюры
-
-    product.images.forEach((image, index) => {
-
-        const thumbnailSet = document.createElement("div");
-
-        thumbnailSet.className =
-            `product-gallery__thumbnail-set thumbnails-for-${index + 1}`;
-
-
-        product.images.forEach((thumbnailImage, thumbnailIndex) => {
-
-            if (index === thumbnailIndex) {
-                return;
-            }
-
-            const label = document.createElement("label");
-
-            label.htmlFor = `photo-${thumbnailIndex + 1}`;
+        images.forEach((image, index) => {
 
             const img = document.createElement("img");
 
-            img.src = thumbnailImage;
-            img.alt = `${product.name}, вид ${thumbnailIndex + 1}`;
+            img.src = image;
+            img.alt = `${product.name}, вид ${index + 1}`;
+            img.className = "product-gallery__main-image";
 
-            label.appendChild(img);
-            thumbnailSet.appendChild(label);
+            if (index === 0) {
+                img.classList.add("is-active");
+            }
+
+            mainImages.appendChild(img);
+
+
+            const thumbnail = document.createElement("button");
+
+            thumbnail.type = "button";
+            thumbnail.className = "product-gallery__thumbnail";
+            thumbnail.setAttribute(
+                "aria-label",
+                `Показать фотографию ${index + 1}`
+            );
+            thumbnail.setAttribute(
+                "aria-pressed",
+                String(index === 0)
+            );
+
+            if (index === 0) {
+                thumbnail.classList.add("is-active");
+            }
+
+            const thumbnailImage = document.createElement("img");
+
+            thumbnailImage.src = image;
+            thumbnailImage.alt = "";
+
+            thumbnail.appendChild(thumbnailImage);
+
+            thumbnail.addEventListener("click", () => {
+
+                mainImages.querySelectorAll(".product-gallery__main-image")
+                    .forEach((item, itemIndex) => {
+                        item.classList.toggle("is-active", itemIndex === index);
+                    });
+
+                thumbnails.querySelectorAll(".product-gallery__thumbnail")
+                    .forEach((item, itemIndex) => {
+                        const isActive = itemIndex === index;
+
+                        item.classList.toggle("is-active", isActive);
+                        item.setAttribute("aria-pressed", String(isActive));
+                    });
+
+            });
+
+            thumbnails.appendChild(thumbnail);
 
         });
 
+        if (images.length <= 1) {
+            thumbnails.hidden = true;
+        }
 
-        thumbnails.appendChild(thumbnailSet);
+    }
 
-    });
-
-}
+})();

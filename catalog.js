@@ -1,52 +1,15 @@
-
-const catalog = document.querySelector(".catalog__grid");
-
-if (!catalog || !window.GIKI_PRODUCTS) {
-    console.error("Каталог или товары не найдены");
-} else {
-    const products = Object.values(window.GIKI_PRODUCTS);
-
-    catalog.innerHTML = "";
-
-    products.forEach(product => {
-        const card = document.createElement("article");
-        card.className = "product-card";
-
-        // Ссылка и фотографии товара
-        const imageLink = document.createElement("a");
-        imageLink.className = "product-card__image-link";
-        imageLink.href = `product.html?id=${product.id}`;
-
-        product.images.forEach((src, index) => {
-            const image = document.createElement("img");
-
-            image.src = src;
-            image.alt = product.name;
-            image.className = "product-card__photo";
-            image.loading = "lazy";
-
-            if (index === 0) {
-                image.classList.add("is-active");
-            }
-
-            imageLink.appendChild(image);
+(async () => {
+    const catalog = document.querySelector(".catalog__grid"), status = document.querySelector("#home-catalog-status");
+    try {
+        const products = await GIKI.products();
+        if (!products.length) { status.textContent = GIKI.t("nothingFound"); return; }
+        products.slice(0, 8).forEach(product => {
+            const card = document.createElement("article"); card.className = "product-card";
+            const link = document.createElement("a"); link.className = "product-card__image-link"; link.href = GIKI.productLink(product.id); link.setAttribute("aria-label", product.name);
+            product.images.map(GIKI.imagePath).filter(Boolean).slice(0, 4).forEach((src, index) => { const image = document.createElement("img"); image.src = src; image.alt = product.name; image.className = "product-card__photo"; image.loading = "lazy"; if (!index) image.classList.add("is-active"); link.append(image); });
+            if (product.images.length >= 4) link.classList.add("product-card__image-link--cycle");
+            const info = document.createElement("div"); info.className = "product-card__info"; const name = document.createElement("h3"); name.className = "product-card__name"; name.textContent = product.name; const price = document.createElement("p"); price.className = "product-card__price"; price.textContent = GIKI.money(product.price_minor); info.append(name, price); card.append(link, info); catalog.append(card);
         });
-
-        // Название и цена
-        const info = document.createElement("div");
-        info.className = "product-card__info";
-
-        const name = document.createElement("h3");
-        name.className = "product-card__name";
-        name.textContent = product.name;
-
-        const price = document.createElement("p");
-        price.className = "product-card__price";
-        price.textContent = product.price;
-
-        info.append(name, price);
-
-        card.append(imageLink, info);
-        catalog.appendChild(card);
-    });
-}
+        status.hidden = true; catalog.hidden = false;
+    } catch (error) { status.textContent = `${GIKI.t("errors")} ${error.message}`; }
+})();

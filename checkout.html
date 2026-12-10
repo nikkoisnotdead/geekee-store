@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Оформление заказа — ГИКИ</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/flows.css?v=2">
+    <script src="/api.js" defer></script>
+    <script src="/i18n.js?v=2" defer></script>
+    <script src="/products.js" defer></script>
+    <script src="/cart-storage.js" defer></script>
+    <script src="/checkout.js?v=3" defer></script>
+</head>
+<body>
+    <header class="header header--light">
+        <div class="header__inner">
+            <a class="store-link" id="checkout-back" href="/cart.html">К корзине</a>
+            <a class="header__logo" href="/index.html">ГИКИ</a>
+        </div>
+    </header>
+    <main class="cart-page flow-page">
+        <div class="cart-page__container">
+            <div class="cart-page__heading"><h1 id="checkout-title">Оформление заказа</h1></div>
+            <p class="store-message flow-notice" id="checkout-status" role="status">Если форма не открывается, обновите страницу или вернитесь в корзину.</p>
+            <div class="cart-layout" id="checkout-layout" hidden>
+                <form class="flow-form" id="checkout-form">
+                    <h2>Контакты</h2>
+                    <label>Имя<input name="name" autocomplete="name" required></label>
+                    <label>Телефон<input name="phone" type="tel" autocomplete="tel" required></label>
+                    <label>Электронная почта<input name="email" type="email" autocomplete="email" required></label>
+                    <fieldset class="flow-form">
+                        <legend>Служба доставки</legend>
+                        <div class="flow-form" id="checkout-delivery-options"></div>
+                    </fieldset>
+                    <div id="checkout-destination-fields"></div>
+                </form>
+                <aside class="cart-summary" aria-label="Состав и сумма заказа">
+                    <h2>Ваш заказ</h2>
+                    <ul id="checkout-items" class="flow-lines"></ul>
+                    <div class="cart-summary__divider"></div>
+                    <div class="cart-summary__row"><span>Товары</span><span id="checkout-subtotal"></span></div>
+                    <div class="cart-summary__row"><span>Доставка</span><span id="checkout-delivery" role="status"></span></div>
+                    <button class="flow-button" id="checkout-quote-retry" type="button" data-i18n="retry" hidden>Повторить расчёт</button>
+                    <div class="cart-summary__total"><span>Итого</span><span id="checkout-total"></span></div>
+                    <div class="checkout-terms">
+                        <a href="/terms-v1.html" target="_blank" rel="noopener" data-i18n="termsRead">Пользовательское соглашение (откроется в новой вкладке)</a>
+                        <label class="checkout-terms__check">
+                            <input id="checkout-terms" type="checkbox" name="terms_version" value="1" form="checkout-form" required>
+                            <span data-i18n="termsConfirm">Подтверждаю ознакомление с пользовательским соглашением.</span>
+                        </label>
+                    </div>
+                    <button class="cart-summary__button" form="checkout-form" id="checkout-submit" type="submit" disabled>Оформить заказ</button>
+                </aside>
+            </div>
+            <div class="flow-receipt" id="checkout-confirmation" hidden>
+                <h2 id="checkout-confirmation-title" tabindex="-1">Заказ оформлен</h2>
+                <p id="checkout-receipt"></p>
+                <a class="store-link" href="/catalog.html">Вернуться в каталог</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

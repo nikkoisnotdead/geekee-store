@@ -1,54 +1,38 @@
-//products.js
-window.GIKI_PRODUCTS = {
+let catalogRequest;
+let catalogLanguage;
 
-    1: {
-        id: 1,
-        name: "Браслет № 01",
-        price: "2 490 ₽",
-
-        description:
-            "Украшение, которое дополнит твой повседневный образ. Минималистичный дизайн и внимание к деталям.",
-
-        fullDescription:
-            "Браслет из коллекции ГИКИ. Подходит для повседневного использования и сочетания с другими украшениями.",
-
-        materials:
-            "Информация о материалах будет добавлена после уточнения характеристик изделия.",
-
-        care:
-            "Рекомендации по уходу за изделием будут добавлены отдельно.",
-
-        images: [
-            "images/bracelet-1-1.jpg",
-            "images/bracelet-1-2.jpg",
-            "images/bracelet-1-3.jpg",
-            "images/bracelet-1-4.jpg"
-        ]
-    },
-
-    2: {
-        id: 2,
-        name: "Браслет № 02",
-        price: "2 990 ₽",
-
-        description:
-            "Украшение, которое дополнит твой повседневный образ. Минималистичный дизайн и внимание к деталям.",
-
-        fullDescription:
-            "Браслет из коллекции ГИКИ. Подходит для повседневного использования и сочетания с другими украшениями.",
-
-        materials:
-            "Информация о материалах будет добавлена после уточнения характеристик изделия.",
-
-        care:
-            "Рекомендации по уходу за изделием будут добавлены отдельно.",
-
-        images: [
-            "images/bracelet-2-1.jpg",
-            "images/bracelet-2-2.jpg",
-            "images/bracelet-2-3.jpg",
-            "images/bracelet-2-4.jpg"
-        ]
+GIKI.products = function () {
+    const lang = GIKI.lang?.() || "ru";
+    if (!catalogRequest || catalogLanguage !== lang) {
+        catalogLanguage = lang;
+        catalogRequest = GIKI.request(`/api/products?lang=${encodeURIComponent(lang)}`).then(products => {
+            if (!Array.isArray(products)) throw new Error("Сервер не вернул список товаров.");
+            return products.filter(product => product.active);
+        }).catch(error => {
+            catalogRequest = undefined;
+            throw error;
+        });
     }
+    return catalogRequest;
+};
 
+GIKI.categoryLabel = function (category) {
+    return new Map([
+        ["bracelets", GIKI.t?.("bracelets") || "Браслеты"], ["chains", GIKI.t?.("chains") || "Цепи"],
+        ["rings", GIKI.t?.("rings") || "Кольца"], ["necklaces", GIKI.t?.("necklaces") || "Колье"],
+        ["accessories", GIKI.t?.("accessories") || "Аксессуары"]
+    ]).get(category) || category;
+};
+
+GIKI.productLink = id => `/product.html?id=${encodeURIComponent(id)}`;
+
+GIKI.imagePath = function (path) {
+    if (typeof path !== "string" || !path.trim()) return "";
+    try {
+        const url = new URL(path, `${location.origin}/`);
+        return url.origin === location.origin && /^https?:$/.test(url.protocol)
+            ? url.pathname + url.search : "";
+    } catch {
+        return "";
+    }
 };

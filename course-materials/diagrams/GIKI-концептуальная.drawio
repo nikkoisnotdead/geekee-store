@@ -1,0 +1,191 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="ГИКИ — концептуальная модель">
+    <mxGraphModel page="1" pageWidth="2811" pageHeight="1003">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="ГИКИ · Концептуальная модель данных" parent="1" vertex="1" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#181818;fontSize=28;fontStyle=1;">
+          <mxGeometry x="32" y="18" width="2741.655" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="c" value="Категории" parent="1" vertex="1" style="rounded=0;html=0;whiteSpace=wrap;fontSize=17;fontStyle=1;strokeWidth=1.6;strokeColor=#181818;fillColor=#ffffff;">
+          <mxGeometry x="877.103" y="95.00682500000002" width="173.544" height="56.87535" as="geometry" />
+        </mxCell>
+        <mxCell id="p" value="Товары" parent="1" vertex="1" style="shape=doubleRectangle;rounded=0;html=0;whiteSpace=wrap;fontSize=17;fontStyle=1;strokeWidth=1.6;strokeColor=#181818;fillColor=#eeeeee;">
+          <mxGeometry x="890.95775" y="278.7510500000001" width="145.8345" height="68.5419" as="geometry" />
+        </mxCell>
+        <mxCell id="i" value="Изображения товаров" parent="1" vertex="1" style="rounded=0;html=0;whiteSpace=wrap;fontSize=17;fontStyle=1;strokeWidth=1.6;strokeColor=#181818;fillColor=#ffffff;">
+          <mxGeometry x="31.994749999999982" y="474.172325" width="306.25350000000003" height="56.87535" as="geometry" />
+        </mxCell>
+        <mxCell id="t" value="Информационные разделы" parent="1" vertex="1" style="rounded=0;html=0;whiteSpace=wrap;fontSize=17;fontStyle=1;strokeWidth=1.6;strokeColor=#181818;fillColor=#ffffff;">
+          <mxGeometry x="406.79749999999996" y="474.172325" width="364.581" height="56.87535" as="geometry" />
+        </mxCell>
+        <mxCell id="s" value="Остатки товаров" parent="1" vertex="1" style="rounded=0;html=0;whiteSpace=wrap;fontSize=17;fontStyle=1;strokeWidth=1.6;strokeColor=#181818;fillColor=#ffffff;">
+          <mxGeometry x="840.647" y="474.172325" width="246.456" height="56.87535" as="geometry" />
+        </mxCell>
+        <mxCell id="u" value="Покупатели" parent="1" vertex="1" style="rounded=0;html=0;whiteSpace=wrap;fontSize=17;fontStyle=1;strokeWidth=1.6;strokeColor=#181818;fillColor=#ffffff;">
+          <mxGeometry x="2121.0957500000004" y="95.00682500000002" width="188.1285" height="56.87535" as="geometry" />
+        </mxCell>
+        <mxCell id="o" value="Заказы" parent="1" vertex="1" style="shape=doubleRectangle;rounded=0;html=0;whiteSpace=wrap;fontSize=17;fontStyle=1;strokeWidth=1.6;strokeColor=#181818;fillColor=#eeeeee;">
+          <mxGeometry x="2142.2427500000003" y="278.7510500000001" width="145.8345" height="68.5419" as="geometry" />
+        </mxCell>
+        <mxCell id="l" value="Позиции заказов" parent="1" vertex="1" style="rounded=0;html=0;whiteSpace=wrap;fontSize=17;fontStyle=1;strokeWidth=1.6;strokeColor=#181818;fillColor=#ffffff;">
+          <mxGeometry x="1372.892" y="474.172325" width="246.456" height="56.87535" as="geometry" />
+        </mxCell>
+        <mxCell id="d" value="Доставки" parent="1" vertex="1" style="rounded=0;html=0;whiteSpace=wrap;fontSize=17;fontStyle=1;strokeWidth=1.6;strokeColor=#181818;fillColor=#ffffff;">
+          <mxGeometry x="2613.2255" y="474.172325" width="160.419" height="56.87535" as="geometry" />
+        </mxCell>
+        <mxCell id="r" value="Возвраты" parent="1" vertex="1" style="rounded=0;html=0;whiteSpace=wrap;fontSize=17;fontStyle=1;strokeWidth=1.6;strokeColor=#181818;fillColor=#ffffff;">
+          <mxGeometry x="1994.1507500000002" y="474.172325" width="161.8785" height="56.87535" as="geometry" />
+        </mxCell>
+        <mxCell id="q" value="Позиции возвратов" parent="1" vertex="1" style="rounded=0;html=0;whiteSpace=wrap;fontSize=17;fontStyle=1;strokeWidth=1.6;strokeColor=#181818;fillColor=#ffffff;">
+          <mxGeometry x="1604.1072499999998" y="657.922325" width="274.1655" height="56.87535" as="geometry" />
+        </mxCell>
+        <mxCell id="m" value="Денежные операции" parent="1" vertex="1" style="rounded=0;html=0;whiteSpace=wrap;fontSize=17;fontStyle=1;strokeWidth=1.6;strokeColor=#181818;fillColor=#ffffff;">
+          <mxGeometry x="2207.8205000000003" y="657.922325" width="291.669" height="56.87535" as="geometry" />
+        </mxCell>
+        <mxCell id="j" value="Складские операции" parent="1" vertex="1" style="rounded=0;html=0;whiteSpace=wrap;fontSize=17;fontStyle=1;strokeWidth=1.6;strokeColor=#181818;fillColor=#ffffff;">
+          <mxGeometry x="1332.8555000000001" y="841.669175" width="291.669" height="56.87535" as="geometry" />
+        </mxCell>
+        <mxCell id="a" value="Сотрудники" parent="1" vertex="1" style="rounded=0;html=0;whiteSpace=wrap;fontSize=17;fontStyle=1;strokeWidth=1.6;strokeColor=#181818;fillColor=#ffffff;">
+          <mxGeometry x="1947.5465" y="657.922325" width="191.03699999999998" height="56.87535" as="geometry" />
+        </mxCell>
+        <mxCell id="c_p" value="объединяют" parent="1" source="c" target="p" edge="1" style="noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.4;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=9;endSize=9;fontSize=13;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="963.875" y="185.61500000000007" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p_i" value="иллюстрируются" parent="1" source="p" target="i" edge="1" style="noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.4;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=9;endSize=9;fontSize=13;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="754.1165" y="364.766" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p_t" value="описываются" parent="1" source="p" target="t" edge="1" style="noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.4;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=9;endSize=9;fontSize=13;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="825.4430000000001" y="383.4245" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p_s" value="учитываются" parent="1" source="p" target="s" edge="1" style="noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.4;startArrow=ERmandOne;endArrow=ERmandOne;startFill=0;endFill=0;startSize=9;endSize=9;fontSize=13;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="963.875" y="383.4245" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p_l" value="входят в" parent="1" source="p" target="l" edge="1" style="noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.4;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=9;endSize=9;fontSize=13;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1119.5900000000001" y="363.79999999999995" />
+              <mxPoint x="1242.44" y="402.713" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p_j" value="учитываются в" parent="1" source="p" target="j" edge="1" style="noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.4;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=9;endSize=9;fontSize=13;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1042.4045" y="372.4205" />
+              <mxPoint x="1083.47" y="402.713" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_o" value="оформляют (если зарегистрированы)" parent="1" source="u" target="o" edge="1" style="noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.4;startArrow=ERzeroToOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=9;endSize=9;fontSize=13;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="2215.1600000000003" y="185.61500000000007" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="o_l" value="содержат" parent="1" source="o" target="l" edge="1" style="noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.4;startArrow=ERmandOne;endArrow=ERoneToMany;startFill=0;endFill=0;startSize=9;endSize=9;fontSize=13;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="2013.035" y="366.9395" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="o_d" value="передаются через" parent="1" source="o" target="d" edge="1" style="noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.4;startArrow=ERmandOne;endArrow=ERmandOne;startFill=0;endFill=0;startSize=9;endSize=9;fontSize=13;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="2379.59" y="378.6785" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="o_r" value="служат основанием" parent="1" source="o" target="r" edge="1" style="noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.4;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=9;endSize=9;fontSize=13;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="2154.785" y="372.4205" />
+              <mxPoint x="2123.2850000000003" y="402.713" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="o_m" value="имеют денежные операции" parent="1" source="o" target="m" edge="1" style="noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.4;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=9;endSize=9;fontSize=13;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="2263.04" y="372.4205" />
+              <mxPoint x="2288.03" y="402.713" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l_q" value="уточняются при возврате" parent="1" source="l" target="q" edge="1" style="noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.4;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=9;endSize=9;fontSize=13;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1563.215" y="560.6120000000001" />
+              <mxPoint x="1612.8799999999999" y="602.5070000000001" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l_j" value="порождают движения" parent="1" source="l" target="j" edge="1" style="noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.4;startArrow=ERzeroToOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=9;endSize=9;fontSize=13;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1449.9199999999998" y="575.8265" />
+              <mxPoint x="1397.0" y="657.9155000000001" />
+              <mxPoint x="1397.0" y="714.794" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_q" value="включают" parent="1" source="r" target="q" edge="1" style="noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.4;startArrow=ERmandOne;endArrow=ERoneToMany;startFill=0;endFill=0;startSize=9;endSize=9;fontSize=13;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1962.215" y="565.2320000000001" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_m" value="сопровождаются выплатой" parent="1" source="r" target="m" edge="1" style="noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.4;startArrow=ERzeroToOne;endArrow=ERzeroToOne;startFill=0;endFill=0;startSize=9;endSize=9;fontSize=13;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="2069.7349999999997" y="555.0785000000001" />
+              <mxPoint x="2066.375" y="586.463" />
+              <mxPoint x="2066.375" y="602.5070000000001" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="q_j" value="пополняют остаток (если годны)" parent="1" source="q" target="j" edge="1" style="noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.4;startArrow=ERzeroToOne;endArrow=ERzeroToOne;startFill=0;endFill=0;startSize=9;endSize=9;fontSize=13;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1652.3600000000001" y="748.982" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_j" value="регистрируют" parent="1" source="a" target="j" edge="1" style="noEdgeStyle=1;rounded=0;strokeColor=#222222;strokeWidth=1.4;startArrow=ERzeroToOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=9;endSize=9;fontSize=13;labelBackgroundColor=#ffffff;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1955.495" y="744.11" />
+              <mxPoint x="1889.87" y="786.2570000000001" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend" value="Кратности: || ровно один · ○| ноль или один · |&lt; один или несколько · ○&lt; ноль или несколько. Двойная рамка выделяет ключевые сущности." parent="1" vertex="1" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#181818;fontSize=14;">
+          <mxGeometry x="32" y="913.544" width="2741.655" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="Корзина и избранное — данные браузера, не сущности БД. Для гостевого заказа покупатель не указан. Брак фиксируется в позиции возврата." parent="1" vertex="1" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#181818;fontSize=14;">
+          <mxGeometry x="32" y="948.544" width="2741.655" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

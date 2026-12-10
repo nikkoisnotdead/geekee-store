@@ -12,8 +12,11 @@
 
     <link rel="stylesheet" href="style.css">
 
-    <script src="products.js" defer></script>
+    <script src="/api.js" defer></script>
+    <script src="/i18n.js" defer></script>
+    <script src="/products.js" defer></script>
     <script src="catalog-page.js" defer></script>
+    <script src="mega-menu.js" defer></script>
 </head>
 
 <body>
@@ -22,10 +25,67 @@
 
         <div class="header__inner">
 
-            <nav class="header__nav header__nav--left">
-                <a href="catalog.html" class="header__link">Каталог</a>
-                <a href="index.html#new" class="header__link">Новинки</a>
-            </nav>
+
+<nav class="header__nav header__nav--left">
+
+    <div class="header__catalog">
+
+        <button
+            class="header__link header__catalog-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-controls="catalog-mega-menu"
+        >
+            Каталог
+        </button>
+
+        <div class="catalog-mega-menu" id="catalog-mega-menu">
+
+            <div class="catalog-mega-menu__content">
+
+                <div class="catalog-mega-menu__categories">
+
+                    <p class="catalog-mega-menu__heading">КАТЕГОРИИ</p>
+
+                    <a href="catalog.html?category=bracelets">Браслеты</a>
+                    <a href="catalog.html?category=chains">Цепи</a>
+                    <a href="catalog.html?category=rings">Кольца</a>
+                    <a href="catalog.html?category=necklaces">Колье</a>
+                    <a href="catalog.html?category=accessories">Аксессуары</a>
+
+                    <a href="catalog.html" class="catalog-mega-menu__all">
+                        Смотреть всё →
+                    </a>
+
+                </div>
+
+                <a href="index.html#new" class="catalog-mega-menu__promo">
+
+                    <img
+                        src="images/bracelet-1-1.jpg"
+                        alt="Новинки коллекции ГИКИ"
+                    >
+
+                    <span class="catalog-mega-menu__promo-label">
+                        NEW DROP
+                    </span>
+
+                    <span class="catalog-mega-menu__promo-text">
+                        НОВАЯ КОЛЛЕКЦИЯ
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <a href="index.html#new" class="header__link">Новинки</a>
+
+</nav>
+
 
             <a href="index.html" class="header__logo">ГИКИ</a>
 
@@ -35,7 +95,6 @@
                 <a href="index.html#contact" class="header__link">Контакты</a>
 
                 <label class="header__search-terminal">
-
                     <input
                         type="text"
                         id="catalog-search"
@@ -44,25 +103,26 @@
                         autocomplete="off"
                         aria-label="Поиск товаров"
                     >
-
                     <span class="terminal-cursor">_</span>
-
                 </label>
 
                 <div class="header__actions">
 
-                    <a href="account.html" class="header__icon"
-                       aria-label="Личный кабинет" title="Личный кабинет">
-                        <img src="images/icon-account.svg" alt="">
-                    </a>
-
-                    <a href="favorites.html" class="header__icon"
-                       aria-label="Избранное" title="Избранное">
+                    <a
+                        href="favorites.html"
+                        class="header__icon"
+                        aria-label="Избранное"
+                        title="Избранное"
+                    >
                         <img src="images/icon-favorite.svg" alt="">
                     </a>
 
-                    <a href="cart.html" class="header__icon"
-                       aria-label="Корзина" title="Корзина">
+                    <a
+                        href="cart.html"
+                        class="header__icon"
+                        aria-label="Корзина"
+                        title="Корзина"
+                    >
                         <img src="images/icon-cart.svg" alt="">
                     </a>
 
@@ -85,13 +145,86 @@
 
                 <h1 class="catalog-page__title">КАТАЛОГ</h1>
 
-                <p class="catalog-page__count" id="catalog-count"></p>
+                <p
+                    class="catalog-page__count"
+                    id="catalog-count"
+                    aria-live="polite"
+                ></p>
 
             </div>
 
-            <div class="catalog-page__grid" id="catalog-page-grid"></div>
 
-            <p class="catalog-page__empty" id="catalog-empty" hidden>
+
+<div class="catalog-toolbar">
+
+    <div
+        class="catalog-categories"
+        id="catalog-categories"
+        aria-label="Категории товаров"
+    ></div>
+
+    <div class="catalog-toolbar__actions">
+        <button class="catalog-discover" id="catalog-discover" type="button" disabled>Случайная находка</button>
+
+        <button
+            class="catalog-reset"
+            id="catalog-reset"
+            type="button"
+            hidden
+        >
+            СБРОСИТЬ
+        </button>
+
+        <div class="catalog-sort" id="catalog-sort">
+
+            <button
+                class="catalog-sort__trigger"
+                type="button"
+                aria-expanded="false"
+                aria-haspopup="true"
+            >
+                <span class="catalog-sort__label">СНАЧАЛА НОВЫЕ</span>
+                <span class="catalog-sort__arrow">⌄</span>
+            </button>
+
+            <div class="catalog-sort__menu" hidden>
+
+                <button type="button" data-sort="newest" class="is-active">
+                    Сначала новые
+                </button>
+
+                <button type="button" data-sort="oldest">
+                    Сначала старые
+                </button>
+
+                <button type="button" data-sort="price-asc">
+                    Сначала дешевле
+                </button>
+
+                <button type="button" data-sort="price-desc">
+                    Сначала дороже
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+            <div
+                class="catalog-page__grid"
+                id="catalog-page-grid"
+            ></div>
+
+            <p
+                class="catalog-page__empty"
+                id="catalog-empty"
+                hidden
+            >
                 По вашему запросу ничего не найдено.
             </p>
 

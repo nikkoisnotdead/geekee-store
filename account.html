@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Личный кабинет — ГИКИ</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/flows.css">
+    <script src="/api.js" defer></script>
+    <script src="/account.js" defer></script>
+</head>
+<body>
+    <header class="header header--light">
+        <div class="header__inner">
+            <a class="store-link" href="/catalog.html">В каталог</a>
+            <a class="header__logo" href="/index.html">ГИКИ</a>
+            <div class="header__actions">
+                <a class="header__icon" href="/favorites.html" aria-label="Избранное"><img src="/images/icon-favorite.svg" alt=""></a>
+                <a class="header__icon" href="/cart.html" aria-label="Корзина"><img src="/images/icon-cart.svg" alt=""></a>
+            </div>
+        </div>
+    </header>
+    <main class="cart-page flow-page customer-page">
+        <div class="cart-page__container">
+            <div class="cabinet-intro"><h1>Личный кабинет</h1><p>Профиль и история покупок в ГИКИ.</p></div>
+            <p class="store-message flow-notice" id="account-status" role="status">Проверяем вход…</p>
+            <button class="flow-button" id="account-retry" type="button" hidden>Повторить загрузку</button>
+            <div class="flow-columns account-forms" id="account-forms" hidden>
+                <form class="flow-form" id="customer-login" method="post">
+                    <h2>Войти</h2><p>Посмотрите свои заказы и их статус.</p>
+                    <label>Электронная почта<input type="email" name="email" autocomplete="username" maxlength="254" required></label>
+                    <label>Пароль<input type="password" name="password" autocomplete="current-password" maxlength="256" required></label>
+                    <button class="flow-button flow-button--primary" type="submit">Войти</button>
+                </form>
+                <form class="flow-form" id="customer-register" method="post">
+                    <h2>Создать аккаунт</h2><p>Новые заказы будут сохраняться здесь.</p>
+                    <label>Имя<input name="name" autocomplete="name" maxlength="300" required></label>
+                    <label>Электронная почта<input type="email" name="email" autocomplete="username" maxlength="254" required></label>
+                    <label>Пароль (не менее 12 символов)<input type="password" name="password" autocomplete="new-password" minlength="12" maxlength="256" required></label>
+                    <button class="flow-button flow-button--primary" type="submit">Создать аккаунт</button>
+                </form>
+            </div>
+            <div class="account-panel" id="account-panel" hidden>
+                <aside class="account-profile">
+                    <p class="account-profile__label">Профиль</p>
+                    <div><h2 id="account-name" tabindex="-1"></h2><p id="account-email"></p></div>
+                    <a class="store-link" href="/favorites.html">Моё избранное</a>
+                    <button class="flow-button" id="account-logout" type="button">Выйти</button>
+                </aside>
+                <section class="account-orders" aria-labelledby="account-orders-heading">
+                    <h2 id="account-orders-heading">Мои заказы</h2>
+                    <div id="account-orders"></div>
+                </section>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
