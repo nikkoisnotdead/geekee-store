@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Каталог украшений ГИКИ">
+
+    <title>Каталог — ГИКИ</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="products.js" defer></script>
+    <script src="catalog-page.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header header--light">
+
+        <div class="header__inner">
+
+            <nav class="header__nav header__nav--left">
+                <a href="catalog.html" class="header__link">Каталог</a>
+                <a href="index.html#new" class="header__link">Новинки</a>
+            </nav>
+
+            <a href="index.html" class="header__logo">ГИКИ</a>
+
+            <nav class="header__nav header__nav--right">
+
+                <a href="index.html#about" class="header__link">О бренде</a>
+                <a href="index.html#contact" class="header__link">Контакты</a>
+
+                <label class="header__search-terminal">
+
+                    <input
+                        type="text"
+                        id="catalog-search"
+                        class="header__search-input"
+                        placeholder="ПОИСК"
+                        autocomplete="off"
+                        aria-label="Поиск товаров"
+                    >
+
+                    <span class="terminal-cursor">_</span>
+
+                </label>
+
+                <div class="header__actions">
+
+                    <a href="account.html" class="header__icon"
+                       aria-label="Личный кабинет" title="Личный кабинет">
+                        <img src="images/icon-account.svg" alt="">
+                    </a>
+
+                    <a href="favorites.html" class="header__icon"
+                       aria-label="Избранное" title="Избранное">
+                        <img src="images/icon-favorite.svg" alt="">
+                    </a>
+
+                    <a href="cart.html" class="header__icon"
+                       aria-label="Корзина" title="Корзина">
+                        <img src="images/icon-cart.svg" alt="">
+                    </a>
+
+                </div>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main class="main">
+
+        <section class="catalog-page">
+
+            <div class="catalog-page__header">
+
+                <p class="catalog-page__subtitle">GIKI COLLECTION</p>
+
+                <h1 class="catalog-page__title">КАТАЛОГ</h1>
+
+                <p class="catalog-page__count" id="catalog-count"></p>
+
+            </div>
+
+            <div class="catalog-page__grid" id="catalog-page-grid"></div>
+
+            <p class="catalog-page__empty" id="catalog-empty" hidden>
+                По вашему запросу ничего не найдено.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer" id="contact">
+
+        <div class="footer__inner">
+
+            <div class="footer__top">
+
+                <div class="footer__navigation">
+
+                    <div class="footer__column">
+                        <p class="footer__heading">НАВИГАЦИЯ</p>
+
+                        <a href="catalog.html">Каталог</a>
+                        <a href="index.html#new">Новинки</a>
+                        <a href="index.html#about">О бренде</a>
+                    </div>
+
+                    <div class="footer__column">
+                        <p class="footer__heading">ИНФОРМАЦИЯ</p>
+
+                        <a href="index.html#contact">Контакты</a>
+                        <a href="index.html#about">О компании</a>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="footer__bottom">
+                <p>© 2026 GIKI</p>
+                <p>Молодёжная бижутерия • Уличный стиль</p>
+            </div>
+
+            <div class="footer__brand">
+                <img src="images/giki-logo-header.png" alt="ГИКИ">
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
